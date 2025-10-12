@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ post.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div>
+        <h1>{{ post.title }}</h1>
+        <p>작성자: {{ post.author.nickname }}</p>
+        <hr>
+        <pre>{{ post.content }}</pre>
+        <hr>
+        <a href="{{ url_for('board') }}"><button>목록으로</button></a>
+
+        {% if session.get('user_id') == post.user_id %}
+            <a href="{{ url_for('edit', post_id=post.id) }}"><button>수정하기</button></a>
+            <a href="{{ url_for('delete', post_id=post.id) }}"><button>삭제하기</button></a>
+        {% endif %}
+    </div>
+</body>
+</html>

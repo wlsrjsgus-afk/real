@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>비밀번호 찾기</title>
+</head>
+<body>
+    <h2>비밀번호 찾기</h2>
+    <p>가입 시 입력했던 아이디,학교,음식을 정확히 입력해주세요.</p>
+
+    <form method="POST"> 
+    <input type="text" name="id" placeholder="아이디를 적으세요" required>
+    <input type="text" name="school" placeholder="출신 고등학교를 적으세요" required>
+    <input type="text" name="food" placeholder="좋아하는 음식 적으세요" required>
+    <button type="submit">확인</button>
+    </form>
+
+    {% if error %}
+    <div>
+        {{error}}
+    </div>
+    {%endif%}
+        
+</body>
+</html>

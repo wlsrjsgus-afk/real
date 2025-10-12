@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>회원 정보</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="profile-container">
+        <h2>{{ user.nickname }}님의 회원 정보</h2>
+        <p><strong>아이디:</strong> {{ user.username }}</p>
+        <p><strong>닉네임:</strong> {{ user.nickname }}</p>
+        <p><strong>학교:</strong> {{ user.school }}</p>
+        <p><strong>좋아하는 음식:</strong> {{ user.food }}</p>
+        <hr>
+        <a href="{{ url_for('board') }}"><button>게시판으로 돌아가기</button></a>
+    </div>
+</body>
+</html>

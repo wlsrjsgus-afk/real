@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>비밀번호 찾기</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+
+<body>
+    <h2>아이디 찾기</h2>
+    <form method="POST">
+        <p><input type="text" name="school" placeholder="가입 시 입력한 학교" required></p>
+        <p><input type="text" name="food" placeholder="가장 좋아하는 음식" required></p>
+        <p><button type="submit">찾기</button></p>
+    </form>
+
+    {% if found_username %}
+    <div>
+        회원님의 아이디는 [<strong>{{ found_username}}</strong>] 입니다.
+    </div>
+    {%elif request.method == 'POST'%}
+    <div>
+        일치하는 사용자가 없습니다.
+    </div>
+    {%endif%}
+
+</body>
+</html>

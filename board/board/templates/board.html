@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>board</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css')}}">
+</head>
+<body>
+<div class="board">
+<table>
+    <thead>
+        <tr>
+            <th>번호</th>
+            <th>제목</th>
+            <th>글쓴이</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for post in posts %}
+        <tr>
+            <td>{{ post.id }}</td>
+            <td><a href="{{ url_for('post_detail', post_id=post.id) }}">{{ post.title }}</a></td>
+            <td>{{ post.author.nickname }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="3">아직 작성된 글이 없습니다.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+<div class="button">
+    <a href="{{url_for('register')}}">
+        <button type="text">회원가입</button>
+    </a>
+    <a href="{{url_for('login')}}">
+        <button>로그인</button>
+    </a>
+    <a href="{{url_for('find_id')}}">
+        <button type="text">아이디 찾기</button>
+    </a>
+    <a href="{{url_for('find_wd')}}">
+        <button type="text">비밀번호 찾기</button>
+    </a>
+    <a href="{{url_for('profile')}}">
+        <button type="text">회원 정보</button>
+    </a>
+    <a href="{{url_for('write')}}">
+        <button>글쓰기</button>
+    </a>
+</div>
+
+</body>
+</html>
